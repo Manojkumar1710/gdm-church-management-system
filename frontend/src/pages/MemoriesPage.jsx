@@ -67,6 +67,12 @@ const SCROLL_STYLES = `
 .gdm-marquee-wrap.paused .gdm-marquee-track {
   animation-play-state: paused;
 }
+/* Mobile: ~1.75x faster — shorter duration = faster scroll */
+@media (max-width: 639px) {
+  .gdm-marquee-track {
+    animation-duration: calc(var(--marquee-duration, 40s) / 1.75);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gdm-marquee-track { animation: none !important; }
 }
